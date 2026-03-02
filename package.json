@@ -2,7 +2,7 @@
   "name": "code-hop",
   "displayName": "Code Hop",
   "description": "Jump to code locations copied from JetBrains IDEs with optional line numbers.",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "publisher": "leowzz",
   "icon": "assets/icon.png",
   "license": "MIT",

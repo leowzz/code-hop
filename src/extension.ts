@@ -1,9 +1,11 @@
 import * as vscode from 'vscode';
-import { buildTargetCandidates, parseSmartJumpInput, toSafeLineIndex } from './core';
+import { buildTargetCandidates, findSymbolDefinitionLine, parseSmartJumpInput, toSafeLineIndex } from './core';
 
 type SmartJumpPickItem = vscode.QuickPickItem & {
   uri: vscode.Uri;
   line: number;
+  symbol?: string;
+  hasExplicitLine: boolean;
 };
 
 const MAX_RESULTS = 10;
@@ -31,10 +33,14 @@ async function buildPickItems(input: string): Promise<{ items: SmartJumpPickItem
       items.push({
         label: vscode.workspace.asRelativePath(uri, false),
         description: `匹配: ${candidate.displayPath}`,
-        detail: `跳转到第 ${parsed.line} 行`,
+        detail: parsed.hasExplicitLine || !parsed.symbol
+          ? `跳转到第 ${parsed.line} 行`
+          : `跳转到符号定义: ${parsed.symbol}`,
         alwaysShow: true,
         uri,
-        line: parsed.line
+        line: parsed.line,
+        symbol: parsed.symbol,
+        hasExplicitLine: parsed.hasExplicitLine
       });
 
       if (items.length >= MAX_RESULTS) {
@@ -65,7 +71,15 @@ async function openPick(item: SmartJumpPickItem): Promise<void> {
   const document = await vscode.workspace.openTextDocument(item.uri);
   const editor = await vscode.window.showTextDocument(document, { preview: false });
 
-  const safeLine = toSafeLineIndex(item.line, document.lineCount);
+  let targetLine = item.line;
+  if (!item.hasExplicitLine && item.symbol) {
+    const symbolLine = findSymbolDefinitionLine(document.getText(), item.symbol);
+    if (symbolLine !== null) {
+      targetLine = symbolLine;
+    }
+  }
+
+  const safeLine = toSafeLineIndex(targetLine, document.lineCount);
   const position = new vscode.Position(safeLine, 0);
   const selection = new vscode.Selection(position, position);
   editor.selection = selection;

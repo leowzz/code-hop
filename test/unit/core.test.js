@@ -5,19 +5,35 @@ const {
   parseSmartJumpInput,
   buildSearchPattern,
   buildTargetCandidates,
+  findSymbolDefinitionLine,
   toSafeLineIndex
 } = require('../../out/core.js');
 
 test('parseSmartJumpInput parses module and default line', () => {
-  assert.deepEqual(parseSmartJumpInput('a.b.c'), { target: 'a.b.c', line: 1 });
+  assert.deepEqual(parseSmartJumpInput('a.b.c'), {
+    target: 'a.b.c',
+    line: 1,
+    hasExplicitLine: false,
+    symbol: 'c'
+  });
 });
 
 test('parseSmartJumpInput parses explicit line and symbol', () => {
-  assert.deepEqual(parseSmartJumpInput('a.b.c:ClassName:120'), { target: 'a.b.c', line: 120 });
+  assert.deepEqual(parseSmartJumpInput('a.b.c:ClassName:120'), {
+    target: 'a.b.c',
+    line: 120,
+    hasExplicitLine: true,
+    symbol: 'ClassName'
+  });
 });
 
 test('parseSmartJumpInput supports in-progress value with trailing colon', () => {
-  assert.deepEqual(parseSmartJumpInput('a.b.c:'), { target: 'a.b.c', line: 1 });
+  assert.deepEqual(parseSmartJumpInput('a.b.c:'), {
+    target: 'a.b.c',
+    line: 1,
+    hasExplicitLine: false,
+    symbol: 'c'
+  });
 });
 
 test('parseSmartJumpInput rejects empty input target', () => {
@@ -38,6 +54,20 @@ test('buildTargetCandidates returns symbol path and parent module path', () => {
       'app/services/user_service'
     ]
   );
+});
+
+test('findSymbolDefinitionLine finds python function definition line', () => {
+  const content = [
+    'from typing import Optional',
+    '',
+    'def helper():',
+    '    pass',
+    '',
+    'def update_user_token(user_id: int, token: str) -> None:',
+    '    return None'
+  ].join('\n');
+
+  assert.equal(findSymbolDefinitionLine(content, 'update_user_token'), 6);
 });
 
 test('toSafeLineIndex clamps to valid range', () => {
