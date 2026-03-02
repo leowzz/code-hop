@@ -1,1 +1,1 @@
-Integration test workspace for Smart Jump extension.
+Integration test workspace for Code Hop extension.

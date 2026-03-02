@@ -1,6 +1,6 @@
-# Smart Jump
+# Code Hop
 
-Smart Jump 是一个轻量 VS Code 扩展，支持 JetBrains 系复制出来的代码位置，实时动态搜索项目文件并一键跳转到对应位置（含行号），让跨模块定位更快。
+Code Hop 是一个轻量 VS Code 扩展，支持 JetBrains 系复制出来的代码位置，实时动态搜索项目文件并一键跳转到对应位置（含行号），让跨模块定位更快。
 
 ## 功能
 
@@ -12,7 +12,7 @@ Smart Jump 是一个轻量 VS Code 扩展，支持 JetBrains 系复制出来的�
 
 ## 使用方式
 
-1. 在 VS Code 中执行命令：`Smart Jump: Go To Code Location`
+1. 在 VS Code 中执行命令：`Code Hop: Go To Code Location`
 2. 或使用快捷键：
    - macOS: `Cmd+Alt+J`
    - Windows/Linux: `Ctrl+Alt+J`
@@ -36,7 +36,7 @@ pnpm run build
 ```
 
 2. 在 VS Code 中运行 `Extensions: Install from VSIX...`
-3. 选择生成的 `smart-jump-<version>.vsix`
+3. 选择生成的 `code-hop-<version>.vsix`
 
 ### 方式二：开发模式运行
 

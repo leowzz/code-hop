@@ -1,9 +1,10 @@
 {
-  "name": "smart-jump",
-  "displayName": "Smart Jump",
+  "name": "code-hop",
+  "displayName": "Code Hop",
   "description": "Jump to code locations copied from JetBrains IDEs with optional line numbers.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "leowzz",
+  "icon": "assets/icon.png",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -20,7 +21,7 @@
     "commands": [
       {
         "command": "extension.smartJump",
-        "title": "Smart Jump: Go To Code Location",
+        "title": "Code Hop: Go To Code Location",
         "category": "Navigation"
       }
     ],

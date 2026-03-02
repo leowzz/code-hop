@@ -101,7 +101,7 @@ export function activate(context: vscode.ExtensionContext): void {
         }
 
         const message = error instanceof Error ? error.message : String(error);
-        quickPick.title = `Smart Jump 执行失败: ${message}`;
+        quickPick.title = `Code Hop 执行失败: ${message}`;
         quickPick.items = [];
       } finally {
         if (!disposed && currentRequestId === requestId) {
